@@ -181,21 +181,4 @@ class LoginScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _textField(
-    String hint,
-    TextEditingController controller, {
-    bool obscure = false,
-  }) {
-    return TextField(
-      controller: controller,
-      obscureText: obscure,
-      decoration: InputDecoration(
-        hintText: hint,
-        filled: true,
-        fillColor: Colors.grey[200],
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
-  }
 }

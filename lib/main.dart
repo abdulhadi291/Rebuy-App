@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'ReBuy',
-      home: HomeScreen(),
+      home: SplashScreen(),
     );
   }
 }

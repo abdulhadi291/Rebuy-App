@@ -84,7 +84,7 @@ class AccountScreen extends StatelessWidget {
             "$label",
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
-          SizedBox(width: 100),
+          SizedBox(width: 80),
           Flexible(
             child: Row(
               children: [

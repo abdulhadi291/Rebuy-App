@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:rebuy_app/views/account_view.dart';
 import 'package:rebuy_app/views/explore_view.dart';
 import 'package:rebuy_app/views/favourite_view.dart';
+import 'package:rebuy_app/views/listing_view.dart';
 import 'package:rebuy_app/views/message_view.dart';
 import '../controllers/home_controller.dart';
 
@@ -196,8 +197,10 @@ class HomeScreen extends StatelessWidget {
           ),
           ListTile(
             leading: Icon(Icons.shopping_bag),
-            title: Text('My Orders'),
-            onTap: () {},
+            title: Text('My Listings'),
+            onTap: () {
+              Get.offAll(() => MyListingsScreen());
+            },
           ),
 
           ListTile(

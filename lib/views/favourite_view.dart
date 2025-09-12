@@ -95,8 +95,7 @@ class FavouriteScreen extends StatelessWidget {
             children: [
               ListView.builder(
                 shrinkWrap: true,
-                physics:
-                    NeverScrollableScrollPhysics(), // Disable scroll for the ListView
+                physics: NeverScrollableScrollPhysics(),
                 itemCount: likedItems.length,
                 itemBuilder: (context, index) {
                   final item = likedItems[index];
