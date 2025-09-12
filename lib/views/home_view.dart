@@ -1,17 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rebuy_app/views/chat_view.dart';
+import 'package:rebuy_app/views/account_view.dart';
 import 'package:rebuy_app/views/explore_view.dart';
 import 'package:rebuy_app/views/favourite_view.dart';
+import 'package:rebuy_app/views/message_view.dart';
 import '../controllers/home_controller.dart';
 
 class HomeScreen extends StatelessWidget {
   final homeCtrl = Get.put(HomeController());
 
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
       backgroundColor: Colors.grey[100],
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Text("Home", style: TextStyle(color: Colors.black)),
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.menu, color: Colors.black),
+          onPressed: () {
+            _scaffoldKey.currentState?.openDrawer();
+          },
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.search, color: Colors.black),
+            onPressed: () {},
+          ),
+        ],
+      ),
+      drawer: _buildDrawer(),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -42,7 +64,6 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   Spacer(),
-                  Icon(Icons.menu, size: 28),
                 ],
               ),
               const SizedBox(height: 20),
@@ -94,7 +115,7 @@ class HomeScreen extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Recently ',
+                    'Recently Viewed ',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                   ),
                   Spacer(),
@@ -106,6 +127,23 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 15),
               _itemList(homeCtrl.recentlyViewed),
+              const SizedBox(height: 35),
+              Row(
+                children: [
+                  Text(
+                    'Most Popular ',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  ),
+                  Spacer(),
+                  Text(
+                    "View more",
+                    style: TextStyle(fontSize: 13, color: Colors.grey[600]),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 15),
+              _itemList(homeCtrl.mostPopular),
+              const SizedBox(height: 15),
             ],
           ),
         ),
@@ -123,79 +161,53 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _itemList(List<Map<String, String>> items) {
-    return SizedBox(
-      height: 210,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: items.length,
-        separatorBuilder: (_, __) => SizedBox(width: 15),
-        itemBuilder: (context, index) {
-          final item = items[index];
-          return Container(
-            width: 160,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 6,
-                  offset: Offset(2, 2),
-                ),
-              ],
-            ),
+  Widget _buildDrawer() {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            decoration: BoxDecoration(color: Colors.teal),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-                  child: Image.asset(
-                    item['image']!,
-                    height: 110,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+                CircleAvatar(
+                  radius: 30,
+                  backgroundImage: AssetImage("assets/pfp.jpg"),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item['title']!,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item['subtitle']!,
-                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Text(
-                            item['price']!,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: Colors.black,
-                            ),
-                          ),
-                          Spacer(),
-                          Icon(Icons.favorite_border, size: 18),
-                        ],
-                      ),
-                    ],
+                SizedBox(height: 10),
+                Text(
+                  'ReBuy',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ],
             ),
-          );
-        },
+          ),
+          ListTile(
+            leading: Icon(Icons.account_circle),
+            title: Text('My Account'),
+            onTap: () {
+              Get.offAll(() => AccountScreen());
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.shopping_bag),
+            title: Text('My Orders'),
+            onTap: () {},
+          ),
+
+          ListTile(
+            leading: Icon(Icons.favorite),
+            title: Text('Liked Items'),
+            onTap: () {
+              Get.offAll(() => FavouriteScreen());
+            },
+          ),
+        ],
       ),
     );
   }
@@ -262,10 +274,10 @@ class HomeScreen extends StatelessWidget {
             Get.offAll(() => ExploreScreen());
             break;
           case 2:
-            Get.offAll(() => FavoritesScreen());
+            Get.offAll(() => FavouriteScreen());
             break;
           case 3:
-            Get.offAll(() => ChatScreen());
+            Get.offAll(() => MessagesScreen());
             break;
         }
       },
@@ -278,4 +290,81 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _itemList(List<Map<String, String>> items) {
+  return SizedBox(
+    height: 210,
+    child: ListView.separated(
+      scrollDirection: Axis.horizontal,
+      itemCount: items.length,
+      separatorBuilder: (_, __) => SizedBox(width: 15),
+      itemBuilder: (context, index) {
+        final item = items[index];
+        return Container(
+          width: 160,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 6,
+                offset: Offset(2, 2),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                child: Image.asset(
+                  item['image']!,
+                  height: 110,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item['title']!,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item['subtitle']!,
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Text(
+                          item['price']!,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Spacer(),
+                        Icon(Icons.favorite_border, size: 18),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
 }

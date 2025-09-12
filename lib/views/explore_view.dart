@@ -1,7 +1,7 @@
 // views/explore_screen.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rebuy_app/views/chat_view.dart';
+import 'package:rebuy_app/views/message_view.dart';
 import 'package:rebuy_app/views/favourite_view.dart';
 import 'package:rebuy_app/views/home_view.dart';
 import '../controllers/explore_controller.dart';
@@ -16,18 +16,11 @@ class ExploreScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.grey[100],
         elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Get.back(),
-        ),
+
         title: Text(
           'Explore',
           style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
-        actions: [
-          Icon(Icons.menu, color: Colors.black),
-          SizedBox(width: 12),
-        ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -251,10 +244,10 @@ class ExploreScreen extends StatelessWidget {
             Get.offAll(() => ExploreScreen());
             break;
           case 2:
-            Get.offAll(() => FavoritesScreen());
+            Get.offAll(() => FavouriteScreen());
             break;
           case 3:
-            Get.offAll(() => ChatScreen());
+            Get.offAll(() => MessagesScreen());
             break;
         }
       },
